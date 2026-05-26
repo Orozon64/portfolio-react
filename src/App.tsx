@@ -11,15 +11,15 @@ function App() {
   const differenceInMs: number = new Date().getTime() - creation_date.getTime();
   const millisecondsInDay: number = 1000 * 60 * 60 * 24;
 
-  const [numOfDays, setNumOfDays] = useState(Math.floor(differenceInMs / millisecondsInDay))
+  const numOfDays: number = Math.floor(differenceInMs / millisecondsInDay)
 
   let numOfDaysText = "Strona powstała 25.05.2026 (" + numOfDays + " dni temu)"
 
-  if (differenceInMs == 1) {
+  if (numOfDays == 1) {
     numOfDaysText = "Strona powstała 25.05.2026 (" + numOfDays + " dzień temu)"
   }
   else if (differenceInMs <= 0) {
-    numOfDaysText = "Strona powstanie 25.05.2026 (za " + Math.abs(numOfDays) + "dni). Witaj, podróżniku w czasie :)"
+    numOfDaysText = "Strona powstanie 25.05.2026 (za " + Math.abs(numOfDays) + " dni). Witaj, podróżniku w czasie :)"
   }
   function handleSubmit(e) {
     e.preventDefault();
@@ -31,6 +31,7 @@ function App() {
       setComments([
         ...comments,
         {
+          "id":comments.length,
           "name":commenterName,
           "content":userComment
         }
@@ -45,25 +46,32 @@ function App() {
     <>
       <header>
         <h1 className='h-1/10'>
-          Moje portfolio - Ignacy Guminiak
+          Moje portfolio
         </h1>
       </header>
+      <hr className='mb-4'/>
       <div className='h-4/5'>
-        <h3 className='text-lg text-white'>Umiejętności</h3>
-        <ul className='list-disc text-left'>
+        <h3 className='text-lg text-white m-3'>Umiejętności</h3>
+        <ul className='list-disc'>
           <li>Tworzenie aplikacji webowych (HTML, CSS (w tym Bootstrap), JS (w tym React), PHP</li>
           <li>Podstawy CLI Linuxa i języka Bash</li>
           <li>Programowanie aplikacji desktopowych (WPF)</li>
           <li>Podstawy tworzenia gier w silniku Godot</li>
           <li>Znajomość różnych innych języków programowania (Python, Java)</li>
+          <li>Projektowanie i zarządzanie bazami danych (MySQL)</li>
         </ul>
-        <h3 className='text-lg text-white'>Zainteresowania poza programowaniem</h3>
-        <ul className='list-disc text-left'>
+        <h3 className='text-lg text-white m-3'>Interesujące technologie, których jeszcze nie opanowałem (możliwe kierunki rozwoju)</h3>
+        <ul className='list-disc'>
+          <li>Programowanie funkcyjne (np. Haskell)</li>
+          <li>Języki niższego poziomu (Rust, C)</li>
+        </ul>
+        <h3 className='text-lg text-white m-3'>Zainteresowania poza programowaniem</h3>
+        <ul className='list-disc'>
           <li>Fizyka i matematyka</li>
           <li>Spacery w górach</li>
         </ul>
-        <h3 className='text-lg text-white'>Moje ulubione projekty</h3>
-        <ul className='list-disc text-left'>
+        <h3 className='text-lg text-white m-3'>Moje ulubione projekty</h3>
+        <ul className='list-disc'>
           <li>
             <a target='_blank'  href="https://github.com/Orozon64/The-Sauna-Pact" className='text-blue-400'>The Sauna Pact↗</a>  - gra stworzona w silniku Godot (GDScript) wraz z resztą zespołu na praktykach zagranicznych w Finlandii
           </li>
@@ -72,29 +80,32 @@ function App() {
           </li>
 
         </ul>
-        <h3 className='text-lg text-white'>Skomentuj</h3>
+        <h3 className='text-lg text-white m-3'>Skomentuj</h3>
         <form onSubmit={handleSubmit}>
           <label htmlFor="nameInput" className='text-white'>Imię i nazwisko (opcjonalnie)</label><br /><input type="text" id='nameInput' value={userName} onChange={(e)=>{setUserName(e.target.value)}} className='border m-3'/> <br />
-          <label htmlFor="commentInput" className='text-white'>Twój komentarz dot. strony</label><br /><input type="text" id='commentInput' value={userComment} onChange={(e)=>{setUserComment(e.target.value)}} className='border m-3'/> <br />
-          <input type="submit" value="Wyślij" className='bg-green-500 text-black w-1/4 rounded-md'/>
+          <label htmlFor="commentTA" className='text-white'>Twój komentarz dot. strony</label><br /><textarea className='border mb-3 mt-3' id='commentTA' value={userComment} onChange={(e)=>{setUserComment(e.target.value)}}></textarea> <br />
+          <input type="submit" value="Zamieść komentarz" className='bg-green-500 text-black p-3 rounded-md'/>
         </form>
         
 
-        <h3 className='text-lg text-white'>Komentarze</h3>
-        <div className='flex-col items-center justify-center'>
-            {
-            comments.map(comment => <div key={comment.id} className='rounded-lg bg-gray-300 text-black border-3 border-white m-3 text-left p-2'>
-              <p>{comment.name}: {comment.content}</p>
-            </div>)
+        <h3 className='text-lg text-white m-3'>Komentarze ({comments.length})</h3>
+        <div className="flex flex-col items-center">
+          {
+            comments.map(comment => <p key={comment.id} className='rounded-lg bg-gray-300 text-black border-3 border-white m-2 p-2 w-md text-left'>
+              {comment.name}: {comment.content}
+            </p>)
           }
         </div>
+            
         
-      <button onClick={(e)=>{setCounter(counter+1)}} className='bg-green-500 text-black w-1/10 rounded-md'>👍 {counter}
-      </button>  
+        
+      
       </div>
       <hr className='mt-4'/>
       <footer className='h-1/10'>
-        {numOfDaysText}
+        <button onClick={(e)=>{setCounter(counter+1)}} className='bg-green-500 text-black p-1 rounded-md m-3'>👍 {counter}
+      </button>  
+        Autor: Ignacy Guminiak <p>{numOfDaysText}</p>
       </footer>
     </>
   )
